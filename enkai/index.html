@@ -70,7 +70,7 @@ function calculate(){
  const eventText=(event.getMonth()+1)+"月"+event.getDate()+"日（"+weekdays[event.getDay()]+"）";
  const courseName=$("course").selectedOptions[0].text;
  $("results").innerHTML='<div class="summary"><div class="metric"><small>予約人数</small><strong>'+guests+'<em> 名</em></strong></div><div class="metric"><small>予備率</small><strong>'+Math.round(buffer*100)+'<em> %</em></strong></div><div class="metric"><small>開催日</small><strong style="font-size:1rem">'+eventText+'</strong></div></div>'+
- '<div class="deadline"><div class="label">⏰ 卸への発注締切目安</div><strong>'+dateText+' '+timeまで</strong><p>開催日の'+lead+'日前に設定しています。卸の休業日・店舗ごとの締切時刻を必ず確認してください。</p></div>'+
+ '<div class="deadline"><div class="label">⏰ 卸への発注締切目安</div><strong>'+dateText+' '+time+'まで</strong><p>開催日の'+lead+'日前に設定しています。卸の休業日・店舗ごとの締切時刻を必ず確認してください。</p></div>'+
  '<div class="section-head"><h3>必要な食材・仕込み量</h3><span class="pill">'+courseName.split("（")[0]+'</span></div>'+
  '<div class="table-wrap"><table><thead><tr><th>食材</th><th class="num">人数</th><th class="num">必要量（予備込）</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
  '<div class="section-head"><h3>発注前の確認</h3></div><div class="order-list"><span>□ 在庫・冷凍庫を確認</span><span>□ 卸の休業日を確認</span><span>□ 仕入単位に合わせて調整</span><span>□ アレルギー・変更を確認</span></div>'+
