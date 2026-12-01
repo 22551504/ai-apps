@@ -22,7 +22,7 @@
 <div class="field"><label for="eventDate">宴会開催日</label><input id="eventDate" type="date"></div>
 <div class="field"><label for="lead">卸への発注締切 <span class="hint">開催日の何日前？</span></label><select id="lead"><option value="1">1日前</option><option value="2" selected>2日前</option><option value="3">3日前</option><option value="4">4日前</option><option value="5">5日前</option><option value="7">7日前</option></select></div>
 <div class="field"><label for="cutoff">発注締切時刻</label><input id="cutoff" type="time" value="12:00"></div>
-<div class="field"><label for="buffer">予備分（余裕率） <span class="hint">食材ロス・追加対応</span></label><div class="range-row"><input id="buffer" type="range" min="0" max="30" step="5" value="10"><span class="range-value" id="bufferValue">10%</span></div></div>
+<div class="field"><label for="buffer">予備分（余裕率） <span class="hint">食材ロス・追加対応</span></label><div class="range-row"><input id="buffer" type="range" min="0" max="30" step="5" value="10" oninput="document.getElementById('bufferValue').textContent=this.value+'%'"><span class="range-value" id="bufferValue">10%</span></div></div>
 <button class="primary" id="calculate">仕込み量・締切を計算する →</button>
 <p class="note">※ 数量は標準的な一人前の目安をもとにした概算です。実際の仕入規格・献立・歩留まりに合わせて調整してください。</p>
 </section>
@@ -49,7 +49,7 @@ hotpot:[
 const $=id=>document.getElementById(id);
 const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());$("eventDate").min=today.toISOString().slice(0,10);
 const defaultDate=new Date();defaultDate.setDate(defaultDate.getDate()+7);$("eventDate").value=defaultDate.toISOString().slice(0,10);
-$("buffer").addEventListener("input",()=>$("bufferValue").textContent=$("buffer").value+"%");
+$("buffer").addEventListener("input",()=>{ $("bufferValue").textContent=$("buffer").value+"%"; });
 $("calculate").addEventListener("click",calculate);
 ["guests","course","eventDate","lead","cutoff","buffer"].forEach(id=>$(id).addEventListener("change",calculate));
 function fmt(n){return Number.isInteger(n)?n.toLocaleString("ja-JP"):n.toLocaleString("ja-JP",{maximumFractionDigits:1});}
